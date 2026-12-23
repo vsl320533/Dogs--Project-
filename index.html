@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>របៀបចិញ្ចឹម និងថែទាំសត្វឆ្កែ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph tags សម្រាប់បង្ហាញ Preview ស្អាតពេល Share លើ Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="របៀបចិញ្ចឹម និងថែទាំសត្វឆ្កែ" />
+  <meta property="og:description" content="មគ្គុទ្ទេសក៍អាហារ វ៉ាក់សាំង របងសុវត្ថិភាព និងការថែទាំហ្វូងឆ្កែ។" />
+  <meta property="og:image" content="https://vsl320533.github.io/dog-care-guide/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="description" content="មគ្គុទ្ទេសក៍អាហារ វ៉ាក់សាំង របងសុវត្ថិភាព និងការថែទាំហ្វូងឆ្កែ។" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">មគ្គុទ្ទេសក៍ជាក់ស្តែង</span>
+      <h1>របៀបចិញ្ចឹម និងថែទាំសត្វឆ្កែ</h1>
+      <p>សម្រាប់ទាំងឆ្កែចិញ្ចឹមផ្ទាល់ខ្លួន និងការគ្រប់គ្រងជាហ្វូងក្នុងទីធ្លា/របង។</p>
+      <div class="actions">
+        <button id="copyShareBtn" type="button" class="btn primary">ចម្លងអត្ថបទ Post Facebook</button>
+        <a href="#mediaUploader" class="btn secondary">បញ្ចូលរូប/វីដេអូ</a>
+        <a href="#mediaGallery" class="btn secondary">វិចិត្រសាល</a>
+        <a href="#checklist" class="btn secondary">បញ្ជីត្រួតពិនិត្យប្រចាំថ្ងៃ</a>
+      </div>
+      <p id="copyStatus" class="status" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input id="searchInput" type="search" placeholder="ស្វែងរក៖ អាហារ, វ៉ាក់សាំង, របង, ឆ្អឹង..." />
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-category="all">ទាំងអស់</button>
+        <button type="button" class="filter-btn" data-category="food">អាហារ &amp; ទឹក</button>
+        <button type="button" class="filter-btn" data-category="health">សុខភាព</button>
+        <button type="button" class="filter-btn" data-category="safety">សុវត្ថិភាព &amp; របង</button>
+      </div>
+    </section>
+
+    <section id="cardsGrid" class="grid"></section>
+
+    <!-- Section បញ្ចូលរូបភាព និងវីដេអូ -->
+    <section id="mediaUploader" class="upload-box">
+      <h2>បញ្ចូលរូបភាព និងវីដេអូ</h2>
+      <p class="upload-note">
+        អាចជ្រើស File ពីឧបករណ៍សម្រាប់មើល Preview ភ្លាមៗ ឬបញ្ចូល Path/URL ដូចជា
+        <code>assets/images/died_cheken.jpg</code> ឬ <code>assets/videos/care-short.mp4</code> សម្រាប់ដាក់លើ GitHub។
+      </p>
+
+      <form id="mediaForm" class="upload-form">
+        <div class="form-row">
+          <label>
+            ប្រភេទ Media
+            <select id="mediaType">
+              <option value="image">រូបភាព (Image)</option>
+              <option value="video">វីដេអូ (Video)</option>
+            </select>
+          </label>
+
+          <label>
+            ជ្រើស File ពីម៉ាស៊ីន (Optional)
+            <input id="mediaFile" type="file" accept="image/*,video/*" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            ឬ Link / Path ក្នុង Repo (URL)
+            <input id="mediaUrl" type="text" placeholder="ឧ. assets/dog-care.jpg ឬ https://..." />
+          </label>
+
+          <label>
+            ចំណងជើង / Caption
+            <input id="mediaCaption" type="text" placeholder="ឧ. ការផ្តល់ទឹកស្អាត និងពិនិត្យរបង" required />
+          </label>
+        </div>
+
+        <div class="upload-actions">
+          <button type="submit" class="btn primary">បញ្ចូលទៅក្នុងវិចិត្រសាល</button>
+          <button type="button" id="exportMediaBtn" class="btn secondary">ចម្លង JSON សម្រាប់ GitHub</button>
+          <button type="button" id="clearCustomMediaBtn" class="btn danger">សម្អាត Media ដែលបន្ថែម</button>
+        </div>
+        <p id="uploadStatus" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Section វិចិត្រសាលរូបភាព និងវីដេអូ -->
+    <section id="mediaGallery" class="media-box">
+      <div class="media-head">
+        <h2>រូបភាព និងវីដេអូណែនាំ</h2>
+        <div class="media-tabs">
+          <button type="button" class="media-tab active" data-media="all">ទាំងអស់</button>
+          <button type="button" class="media-tab" data-media="image">រូបភាព</button>
+          <button type="button" class="media-tab" data-media="video">វីដេអូ</button>
+        </div>
+      </div>
+      <div id="mediaGrid" class="media-grid"></div>
+    </section>
+
+    <section id="checklist" class="checklist-box">
+      <h2>បញ្ជីថែទាំប្រចាំថ្ងៃ (Daily Checklist)</h2>
+      <ul id="checklistItems"></ul>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <p id="progressText">បានបញ្ចប់៖ 0 / 5</p>
+    </section>
+  </main>
+
+  <!-- Modal សម្រាប់ពង្រីកមើលរូបភាព -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="closeLightbox" type="button" class="lightbox-close" aria-label="បិទ">✕</button>
+    <img id="lightboxImg" alt="" />
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>រៀបចំសម្រាប់ GitHub Pages / Vercel / Netlify • ងាយស្រួលចែករំលែកលើ Facebook</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
